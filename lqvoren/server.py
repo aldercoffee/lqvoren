@@ -91,6 +91,13 @@ def _settings(app, m, q, b):
     return settings.load()
 
 
+@R.add("GET", "/api/whoami")
+def _whoami(app, m, q, b):
+    """Which installation answers here: a second lqvoren starting on this port asks, so that it only takes this one for
+    itself when the data folder is the same (python -m lqvoren, __main__.py)."""
+    return {"app": "lqvoren", "home": str(paths.LAUNCHER_DIR), "data": str(paths.DATA_DIR)}
+
+
 @R.add("PUT", "/api/settings")
 def _settings_put(app, m, q, b):
     try:

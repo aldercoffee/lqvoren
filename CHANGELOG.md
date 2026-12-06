@@ -2,6 +2,12 @@
 
 All notable changes to lqvoren. Versions follow `vX.Y.Z`; while the first number is 0, anything may still change.
 
+## [Unreleased]
+
+- **Fixed:** starting lqvoren while another lqvoren installation (another folder) was on its port opened
+  that other one's page. Now only the same installation is taken for itself; otherwise lqvoren starts on the next
+  free port and says so.
+
 ## [0.1.0] — 2026-12-06
 
 The first public beta.
