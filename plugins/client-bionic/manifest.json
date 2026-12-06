@@ -1,0 +1,20 @@
+{
+  "id": "bionic",
+  "kind": "client",
+  "name": "LM Studio Bionic",
+  "description": "Adds this server to Bionic's external API models and keeps the entry up to date when the port, model or context changes",
+  "version": "1.1.0",
+  "api": 2,
+  "core": ">=0.1",
+  "homepage": "https://lmstudio.ai",
+  "license": "MIT",
+  "permissions": {
+    "write": ["%USERPROFILE%\\.lmstudio\\apps\\bionic\\external-api-models.json"],
+    "run": [],
+    "network": [],
+    "listen": false
+  },
+  "ui": { "card": null, "settings": null, "page": null },
+  "requires": [],
+  "platforms": ["windows"]
+}

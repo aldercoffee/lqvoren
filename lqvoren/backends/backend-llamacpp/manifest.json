@@ -1,0 +1,35 @@
+{
+  "id": "llamacpp",
+  "kind": "backend",
+  "name": "llama.cpp",
+  "description": "A general local inference engine (GGUF models) for NVIDIA, AMD and Intel GPUs or CPU only. Download and update it under Settings → Inference engines, and switch to it on the Run page",
+  "version": "1.2.0",
+  "api": 2,
+  "core": ">=0.1",
+  "homepage": "https://github.com/ggml-org/llama.cpp",
+  "license": "MIT",
+  "engine": true,
+  "launch": true,
+  "permissions": {
+    "write": [],
+    "run": [
+      "llama-server.exe"
+    ],
+    "network": [
+      "api.github.com",
+      "github.com",
+      "*.githubusercontent.com"
+    ],
+    "listen": false
+  },
+  "ui": {
+    "card": null,
+    "settings": null,
+    "page": null
+  },
+  "requires": [],
+  "platforms": [
+    "windows"
+  ],
+  "builtin": true
+}

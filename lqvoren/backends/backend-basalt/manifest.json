@@ -1,0 +1,29 @@
+{
+  "id": "basalt",
+  "kind": "backend",
+  "name": "Basalt",
+  "description": "The Basalt local inference engine (Windows + NVIDIA RTX 50 series). Part of lqvoren",
+  "version": "1.0.0",
+  "api": 2,
+  "core": ">=0.1",
+  "license": "MIT",
+  "builtin": true,
+  "permissions": {
+    "write": [],
+    "run": [
+      "basalt.exe"
+    ],
+    "network": [],
+    "listen": true
+  },
+  "ui": {
+    "card": null,
+    "settings": null,
+    "page": null
+  },
+  "requires": [],
+  "platforms": [
+    "windows"
+  ],
+  "managed_by_kernel": true
+}

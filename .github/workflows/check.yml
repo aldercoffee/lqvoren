@@ -1,0 +1,39 @@
+# Every push and pull request: the Python compiles, the JavaScript parses, the plugin manifests are valid JSON, and the
+# release files can be built.
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.repository == 'aldercoffee/lqvoren'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Python compiles
+        run: python -m compileall -q lqvoren plugins .github/scripts
+      - name: JavaScript parses
+        shell: pwsh
+        run: |
+          $bad = 0
+          Get-ChildItem web/js, plugins -Recurse -Filter *.js | ForEach-Object {
+            node --check $_.FullName
+            if ($LASTEXITCODE -ne 0) { $bad++ }
+          }
+          if ($bad) { exit 1 }
+      - name: Plugin manifests
+        run: python -c "import json, pathlib; [json.loads(p.read_text(encoding='utf-8')) for p in pathlib.Path('plugins').glob('*/manifest.json')]"
+      - name: Release files build
+        run: python .github/scripts/build_release.py

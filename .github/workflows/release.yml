@@ -1,0 +1,37 @@
+# A tag vX.Y.Z makes a GitHub release: the program zip (no plugins), one zip per plugin, plugins.json and SHA256SUMS.txt.
+# The notes are that version's section of CHANGELOG.md.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: github.repository == 'aldercoffee/lqvoren'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build
+        run: python .github/scripts/build_release.py --tag "${GITHUB_REF_NAME}"
+      - name: Notes from CHANGELOG.md
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          # the heading is "## [0.1.0] — date": compared as plain text (a [ in a regex string is read differently by each awk)
+          awk -v v="$v" 'index($0, "## [" v "]") == 1 {on=1; next} /^## \[/ {on=0} on' CHANGELOG.md > notes.md
+          test -s notes.md || echo "lqvoren ${GITHUB_REF_NAME}" > notes.md
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pre=""
+          # only a tag with a suffix (v0.2.0-rc1) is a pre-release: "latest release", which the READMEs and the Plugins
+          # page link to, never points at one, and the 0.x betas must be found there
+          case "${GITHUB_REF_NAME}" in *-*) pre="--prerelease";; esac
+          gh release create "${GITHUB_REF_NAME}" dist/* --title "lqvoren ${GITHUB_REF_NAME}" --notes-file notes.md $pre

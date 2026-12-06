@@ -1,0 +1,3 @@
+# The launcher itself needs only the standard library; truststore lets Python check HTTPS certificates through
+# Windows (needed for GitHub on machines whose local root store lacks a newer root). Without it the launcher falls back.
+truststore>=0.10

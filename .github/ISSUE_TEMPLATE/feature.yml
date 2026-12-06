@@ -1,0 +1,21 @@
+name: Feature request
+description: An idea for lqvoren
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you want to do
+      description: The problem it solves for you, or what you are trying to do and can't yet.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How it could work
+      description: Optional. Your idea of the solution, or how another program does it.
+  - type: textarea
+    id: setup
+    attributes:
+      label: Your setup
+      description: Optional. Graphics card, engine and the apps you connect, if it matters for the idea.

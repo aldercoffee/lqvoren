@@ -1,0 +1,33 @@
+Third-party components in lqvoren
+================================
+
+lqvoren itself is under the MIT License (see LICENSE). It ships the components below unchanged, each under its own
+license; the full license text of each is in the file named, next to the component.
+
+Roboto Flex (variable font)
+  Files:     web/fonts/roboto-flex-latin-full.woff2, web/fonts/roboto-flex-latin-ext-full.woff2
+  Copyright: 2017 The Roboto Flex Project Authors (https://github.com/googlefonts/roboto-flex)
+  License:   SIL Open Font License 1.1 -- web/fonts/RobotoFlex-OFL.txt
+
+Geist Mono (variable font)
+  Files:     web/fonts/geist-mono-latin-wght.woff2
+  Copyright: 2024 The Geist Project Authors (https://github.com/vercel/geist-font)
+  License:   SIL Open Font License 1.1 -- web/fonts/GeistMono-OFL.txt
+
+Material Symbols Rounded (icon font)
+  Files:     web/fonts/material-symbols-rounded.woff2
+  Copyright: Google LLC (https://github.com/google/material-design-icons)
+  License:   Apache License 2.0 -- web/fonts/MaterialSymbols-LICENSE.txt
+
+Material Color Utilities
+  Files:     web/vendor/mcu/
+  Copyright: Google LLC (https://github.com/material-foundation/material-color-utilities)
+  License:   Apache License 2.0 -- web/vendor/mcu/LICENSE
+
+Installed by start.ps1 with pip, not shipped in this repository:
+
+truststore (https://github.com/sethmlarson/truststore)
+  License:   MIT
+
+Not part of lqvoren: the inference engines (Basalt, llama.cpp) and the models are downloaded by the person using lqvoren,
+from their own publishers and under their own licenses. lqvoren shows a model's license before it is downloaded.

@@ -1,0 +1,25 @@
+{
+  "id": "external",
+  "kind": "backend",
+  "name": "External OpenAI-compatible service",
+  "description": "Starts no engine: the gateway points at a service you already run (LM Studio, Ollama, llama-server, lqvoren on another computer...). A computer without a GPU still gets the gateway, keys, statistics and remote access",
+  "version": "1.0.0",
+  "api": 2,
+  "core": ">=0.1",
+  "license": "MIT",
+  "permissions": {
+    "write": [],
+    "run": [],
+    "network": [
+      "*"
+    ],
+    "listen": false
+  },
+  "ui": {
+    "card": null,
+    "settings": null,
+    "page": null
+  },
+  "requires": [],
+  "builtin": true
+}

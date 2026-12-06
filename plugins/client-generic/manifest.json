@@ -1,0 +1,14 @@
+{
+  "id": "generic",
+  "kind": "client",
+  "name": "Generic (copy + instructions)",
+  "description": "Copy buttons for the address, model name and key, and how to fill them in in various apps. Changes no files",
+  "version": "1.1.0",
+  "api": 2,
+  "core": ">=0.1",
+  "homepage": null,
+  "license": "MIT",
+  "permissions": { "write": [], "run": [], "network": [], "listen": false },
+  "ui": { "card": "card.js", "settings": null, "page": null },
+  "requires": []
+}

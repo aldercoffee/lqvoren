@@ -1,0 +1,113 @@
+/* Tokens: fonts, type scale, shape scale, motion fallbacks. Colours are set from JS (theme.js) as --md-sys-color-*. */
+@font-face {
+  font-family: 'Roboto Flex'; font-style: normal; font-display: swap;
+  font-weight: 100 1000; font-stretch: 25% 151%;
+  src: url('../fonts/roboto-flex-latin-full.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Roboto Flex'; font-style: normal; font-display: swap;
+  font-weight: 100 1000; font-stretch: 25% 151%;
+  src: url('../fonts/roboto-flex-latin-ext-full.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Geist Mono'; font-style: normal; font-display: swap; font-weight: 100 900;
+  src: url('../fonts/geist-mono-latin-wght.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Material Symbols Rounded'; font-style: normal; font-weight: 100 700; font-display: block;
+  src: url('../fonts/material-symbols-rounded.woff2') format('woff2');
+}
+
+:root {
+  --font: 'Roboto Flex', 'Microsoft YaHei UI', 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', 'Roboto Mono', Consolas, 'Microsoft YaHei UI', monospace;
+
+  /* shape scale */
+  --md-sys-shape-corner-none: 0;
+  --md-sys-shape-corner-extra-small: 4px;
+  --md-sys-shape-corner-small: 8px;
+  --md-sys-shape-corner-medium: 12px;
+  --md-sys-shape-corner-large: 16px;
+  --md-sys-shape-corner-large-increased: 20px;
+  --md-sys-shape-corner-extra-large: 28px;
+  --md-sys-shape-corner-extra-large-increased: 32px;
+  --md-sys-shape-corner-extra-extra-large: 48px;
+  --md-sys-shape-corner-full: 9999px;
+
+  /* motion fallbacks (theme.js replaces them with spring curves) */
+  --md-motion-spatial-fast: cubic-bezier(.3, 1.4, .5, 1); --md-motion-spatial-fast-dur: 350ms;
+  --md-motion-spatial-default: cubic-bezier(.3, 1.2, .5, 1); --md-motion-spatial-default-dur: 500ms;
+  --md-motion-spatial-slow: cubic-bezier(.3, 1.1, .5, 1); --md-motion-spatial-slow-dur: 650ms;
+  --md-motion-effects-fast: cubic-bezier(.3, 0, 0, 1); --md-motion-effects-fast-dur: 150ms;
+  --md-motion-effects-default: cubic-bezier(.3, 0, 0, 1); --md-motion-effects-default-dur: 200ms;
+  --md-motion-effects-slow: cubic-bezier(.3, 0, 0, 1); --md-motion-effects-slow-dur: 300ms;
+
+  --elev-1: 0 1px 2px rgb(0 0 0 / .18), 0 1px 3px 1px rgb(0 0 0 / .08);
+  --elev-2: 0 1px 2px rgb(0 0 0 / .18), 0 2px 6px 2px rgb(0 0 0 / .10);
+  --elev-3: 0 4px 8px 3px rgb(0 0 0 / .10), 0 1px 3px rgb(0 0 0 / .18);
+
+  --nav-w: 96px;
+  --page-max: 1840px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-width: 360px; min-height: 100vh;
+  font-family: var(--font); font-size: 14px; line-height: 20px; letter-spacing: .0178em;
+  color: var(--md-sys-color-on-surface); background: var(--md-sys-color-surface);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color var(--md-motion-effects-slow-dur) var(--md-motion-effects-slow);
+}
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+h1, h2, h3, h4 { margin: 0; font-weight: 500; }
+p { margin: 0 0 8px; }
+a { color: var(--md-sys-color-primary); }
+code, pre, .mono { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0; }
+.tnum, .mono { font-variant-numeric: tabular-nums; }
+
+/* type scale (M3) */
+.display { font-size: 45px; line-height: 52px; font-weight: 300; letter-spacing: -.01em; font-stretch: 105%; }
+.headline { font-size: 28px; line-height: 36px; font-weight: 400; }
+.title-l { font-size: 22px; line-height: 28px; font-weight: 500; }
+.small { font-size: 12px; line-height: 16px; }
+.muted { color: var(--md-sys-color-on-surface-variant); }
+.error-text { color: var(--md-sys-color-error); }
+.ok-text { color: var(--md-sys-color-primary); }
+.warn-text { color: var(--md-sys-color-tertiary); }
+.error-text .ms, .ok-text .ms, .warn-text .ms, .muted .ms { font-size: 18px; vertical-align: -4px; margin-right: 4px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* icons */
+.ms {
+  font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 24px; line-height: 1;
+  letter-spacing: normal; text-transform: none; display: inline-block; white-space: nowrap; direction: ltr;
+  -webkit-font-feature-settings: 'liga'; font-feature-settings: 'liga'; -webkit-font-smoothing: antialiased;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; user-select: none; flex: none;
+  transition: font-variation-settings var(--md-motion-effects-default-dur) var(--md-motion-effects-default);
+}
+.ms.fill { font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24; }
+
+/* focus ring: clearly visible, keyboard only */
+:focus { outline: none; }
+:focus-visible {
+  outline: 3px solid var(--md-sys-color-secondary); outline-offset: 2px; border-radius: inherit;
+}
+.skip { position: absolute; left: 8px; top: -60px; z-index: 100; padding: 12px 16px; border-radius: 12px;
+  background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); }
+.skip:focus { top: 8px; }
+
+::selection { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-thumb { background: var(--md-sys-color-outline-variant); border-radius: 12px; border: 3px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-track { background: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 120ms !important; transition-timing-function: ease !important;
+  }
+}

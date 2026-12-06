@@ -1,0 +1,15 @@
+{
+  "id": "tailscale",
+  "kind": "access",
+  "name": "Tailscale (remote access)",
+  "description": "Lets your phone and laptop use this computer's API from elsewhere over your private Tailscale network. Nothing is opened to the internet, and it never signs in for you",
+  "version": "1.1.0",
+  "api": 2,
+  "core": ">=0.1",
+  "homepage": "https://tailscale.com",
+  "license": "MIT",
+  "permissions": { "write": [], "run": ["tailscale", "tailscale-ipn"], "network": [], "listen": false },
+  "identity_headers": ["Tailscale-User-Login", "Tailscale-User-Name"],
+  "ui": { "card": null, "settings": null, "page": null },
+  "requires": []
+}

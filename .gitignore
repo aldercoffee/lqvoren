@@ -1,0 +1,9 @@
+# what lqvoren makes or downloads while it runs: never part of the repository
+.venv/
+data/
+/engines/
+/models/
+/basalt-v*/
+__pycache__/
+# release files built by .github/scripts/build_release.py
+dist/
